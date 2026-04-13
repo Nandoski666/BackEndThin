@@ -209,3 +209,10 @@ public record PagedResponse<T>(
 ---
 
 *Last updated: March 2026*
+
+## Active Technologies
+- Java 17 + Spring Boot 3.x, iText 7.x (PDF generation), Oracle JDBC driver (001-daily-sales-pdf)
+- Oracle Database (via stored procedure) (001-daily-sales-pdf)
+
+## Recent Changes
+- 001-daily-sales-pdf: Added Java 17 + Spring Boot 3.x, iText 7.x (PDF generation), Oracle JDBC driver

@@ -1,50 +1,54 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Thin Wallet Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Domain-Driven Architecture
+Every feature must follow domain-driven design principles. Code MUST be organized by domain (user, transaction, circle, etc.) not by technical layer. Services MUST encapsulate business logic; repositories MUST only handle data access. Entities MUST represent domain concepts with clear boundaries.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. API-First Design
+Every library MUST expose functionality via RESTful APIs. Endpoints MUST use `/api/v1` versioning. All requests MUST be validated with `@Valid` and `@Validated`. All responses MUST use the `ApiResponse<T>` wrapper pattern for consistency.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Development (NON-NEGOTIABLE)
+TDD is mandatory for all services: tests written → user approved → tests fail → then implement. Red-Green-Refactor cycle MUST be strictly enforced. Unit tests REQUIRED for all services; integration tests REQUIRED for all controllers.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Security-First
+All endpoints MUST be protected with appropriate authorization. JWT tokens REQUIRED for stateless authentication. Roles and scopes MUST be validated on sensitive operations. Sensitive data (passwords, tokens) MUST NEVER be logged.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Observability
+All services MUST use structured logging with Lombok's `@Slf4j`. Business operations MUST use `log.info()`, development details use `log.debug()`. Correlation IDs REQUIRED for request tracing. Performance metrics REQUIRED for critical operations.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+This project uses Java 17+ with Spring Boot and Maven. All code MUST follow the structure defined in AGENTS.md.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- **Language**: Java 17+
+- **Build Tool**: Maven (./mvnw)
+- **Framework**: Spring Boot
+- **Database**: JPA with soft delete patterns
+- **Validation**: Jakarta Bean Validation
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Linting**: All PRs MUST pass `./mvnw checkstyle:check` before merge.
+
+## Development Workflow
+
+All features MUST follow the .specify workflow:
+1. Create feature branch from main
+2. Use /speckit.specify to create feature specification
+3. Use /speckit.plan to create implementation plan
+4. Use /speckit.tasks to generate task list
+5. Implement with TDD approach
+6. All tests MUST pass `./mvnw test`
+7. Full verification via `./mvnw verify`
+
+**Code Review**: All changes require pull request with review. Complexity MUST be justified in PR description.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other practices. Amendments require:
+1. Documentation of changes
+2. Approval via PR
+3. Version bump following semantic versioning
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All PRs/reviews MUST verify compliance with these principles. Use AGENTS.md for runtime development guidance.
+
+**Version**: 1.0.0 | **Ratified**: 2026-03-24 | **Last Amended**: 2026-03-24
